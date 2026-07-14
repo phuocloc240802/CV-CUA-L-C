@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Trần Phước Lộc - Thạc sĩ Toán ứng dụng</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           RESET & GLOBAL STYLES
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slate Light */
+            color: #1e293b; /* Slate Dark */
+            line-height: 1.7;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* ==========================================
+           TYPOGRAPHY
+           ========================================== */
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a; /* Deep Navy */
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1e3a8a; /* Accent Blue Navy */
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h2.section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2.section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background-color: #e2e8f0;
+        }
+
+        h3.item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ==========================================
+           HEADER SECTION
+           ========================================== */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 40px;
+        }
+
+        .header-info {
+            flex-grow: 1;
+        }
+
+        .profile-img-container {
+            flex-shrink: 0;
+            width: 140px;
+            height: 180px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            background-color: #f1f5f9;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Details */
+        .contact-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            font-size: 13.5px;
+            color: #475569;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item svg {
+            width: 14px;
+            height: 14px;
+            color: #1e3a8a;
+        }
+
+        /* ==========================================
+           CONTENT SECTIONS
+           ========================================== */
+        section {
+            margin-bottom: 35px;
+        }
+
+        .bio-text {
+            font-size: 14px;
+            color: #334155;
+            text-align: justify;
+        }
+
+        /* Education Entry */
+        .edu-entry {
+            margin-bottom: 15px;
+        }
+
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 5px;
+        }
+
+        .edu-meta {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .edu-details {
+            font-size: 13.5px;
+            color: #475569;
+            margin-top: 5px;
+            padding-left: 15px;
+            border-left: 2px solid #e2e8f0;
+        }
+
+        /* Skills Layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-column {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .skill-column h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-list {
+            list-style: none;
+            font-size: 13.5px;
+            color: #475569;
+        }
+
+        .skill-list li {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-list li::before {
+            content: "•";
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+
+        /* Activities & Interests */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .activity-card {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .activity-card h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .activity-desc {
+            font-size: 13.5px;
+            color: #475569;
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+           ========================================== */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 25px;
+            }
+
+            header {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .profile-img-container {
+                width: 120px;
+                height: 155px;
+            }
+
+            .contact-list {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HEADER SECTION -->
+        <header>
+            <div class="header-info">
+                <h1>Trần Phước Lộc</h1>
+                <div class="subtitle">Thạc sĩ Toán ứng dụng</div>
+                
+                <ul class="contact-list">
+                    <li class="contact-item">
+                        <!-- Phone Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <span>0762830737</span>
+                    </li>
+                    <li class="contact-item">
+                        <!-- Email Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <span>phuocloc290502@gmail.com</span>
+                    </li>
+                    <li class="contact-item" style="grid-column: span 2;">
+                        <!-- Map Pin Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>Tân Quới, Vĩnh Long</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="profile-img-container">
+                <img src="https://via.placeholder.com/150" alt="Trần Phước Lộc" class="profile-img">
+            </div>
+        </header>
+
+        <!-- ACADEMIC BIO SECTION -->
+        <section>
+            <h2 class="section-title">Giới thiệu bản thân</h2>
+            <p class="bio-text">
+                Là học viên chuyên ngành Toán ứng dụng và là giáo viên dạy Toán 10, 11, 12. Tôi định hướng phát triển bản thân sâu sắc trong cả hai lĩnh vực: nghiên cứu toán học ứng dụng thực tiễn và tối ưu hóa phương pháp truyền thụ tri thức cho học sinh phổ thông.
+            </p>
+        </section>
+
+        <!-- EDUCATION SECTION -->
+        <section>
+            <h2 class="section-title">Lịch sử học tập</h2>
+            <div class="edu-entry">
+                <div class="edu-header">
+                    <h3 class="item-title">Trường Đại học Cần Thơ</h3>
+                    <span class="edu-meta">2020 - 2024</span>
+                </div>
+                <div class="edu-meta" style="margin-bottom: 8px;">Ngành học: Sư phạm Toán học</div>
+                <div class="edu-details">
+                    <p><strong>Điểm trung bình tích lũy (GPA):</strong> 3.08 / 4.00</p>
+                    <p style="margin-top: 4px;"><strong>Đề tài nghiên cứu tiêu biểu:</strong> Dạy học khám phá Đạo hàm 11</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section>
+            <h2 class="section-title">Kỹ năng & Công cụ</h2>
+            <div class="skills-grid">
+                <div class="skill-column">
+                    <h4>Kỹ năng chuyên môn</h4>
+                    <ul class="skill-list">
+                        <li>Chuyên giải Toán bằng máy tính cầm tay CASIO</li>
+                        <li>Nghiên cứu Toán ứng dụng</li>
+                        <li>Sư phạm và phương pháp giảng dạy</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-column">
+                    <h4>Kỹ năng mềm</h4>
+                    <ul class="skill-list">
+                        <li>Tư duy phản biện</li>
+                        <li>Làm việc nhóm</li>
+                        <li>Thuyết trình khoa học</li>
+                    </ul>
+                </div>
+
+                <div class="skill-column">
+                    <h4>Ngoại ngữ</h4>
+                    <ul class="skill-list">
+                        <li>Tiếng Anh (Trình độ B1)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITIES & INTERESTS SECTION -->
+        <section>
+            <h2 class="section-title">Sở thích & Hoạt động</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <h4>Hoạt động ngoại khóa & Cộng đồng</h4>
+                    <p class="activity-desc">
+                        Thành viên tích cực của <strong>Đội tuyển Bóng đá Khoa Sư phạm</strong>, Trường Đại học Cần Thơ. Thể hiện tinh thần đồng đội cao và sức bền bỉ.
+                    </p>
+                </div>
+                
+                <div class="activity-card">
+                    <h4>Sở thích cá nhân</h4>
+                    <p class="activity-desc">
+                        Có niềm đam mê đặc biệt với <strong>Thể thao</strong>, giúp rèn luyện thể chất, duy trì sự tập trung cao độ và cân bằng cuộc sống nghiên cứu.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 Trần Phước Lộc. Bảo lưu mọi quyền.</p>
+            <p style="margin-top: 4px; font-size: 10px; color: #cbd5e1;">Thiết kế chuẩn Academic & Minimalist bởi Front-end Senior</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
